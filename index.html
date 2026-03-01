@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  
+<head>
+  <title>Bubbles</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(#0f2027,#203a43,#2c5364);
+  overflow:hidden;
+}
+.bubble{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  animation:float 5s linear forwards;
+}
+@keyframes float{
+  to{ transform:translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+<body onclick="spawn(event)">
+
+<script>
+function spawn(e){
+  const b=document.createElement("div");
+  b.className="bubble";
+  const size=Math.random()*40+20;
+  b.style.width=size+"px";
+  b.style.height=size+"px";
+  b.style.left=e.clientX+"px";
+  b.style.top=e.clientY+"px";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),5000);
+}
+</script>
+</body>
+</html>
